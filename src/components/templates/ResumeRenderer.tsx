@@ -33,7 +33,7 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({ resume, classNam
             <h3 className="text-xs uppercase tracking-wider font-extrabold pb-1 border-b mb-2" style={{ color: primaryColor, borderColor: `${primaryColor}40` }}>
               {resume.mode === 'advanced' ? 'Executive Summary' : resume.mode === 'medium' ? 'Professional Summary' : 'Career Objective'}
             </h3>
-            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs text-slate-700 dark:text-slate-900 leading-relaxed font-normal">
               {summaryText}
             </p>
           </div>
@@ -50,16 +50,16 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({ resume, classNam
               {experience.map((exp) => (
                 <div key={exp.id}>
                   <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-xs text-slate-900 dark:text-slate-600">{exp.position}</span>
+                    <span className="font-bold text-xs text-slate-900 dark:text-slate-900">{exp.position}</span>
                     <span className="text-[11px] font-semibold text-slate-500">{exp.startDate} – {exp.current ? 'Present' : exp.endDate}</span>
                   </div>
-                  <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-400 italic">
+                  <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-900 italic">
                     <span>{exp.company}</span>
                     <span>{exp.location}</span>
                   </div>
                   {exp.summary && <p className="text-[11px] text-slate-600 mt-1">{exp.summary}</p>}
                   {exp.highlights && exp.highlights.length > 0 && (
-                    <ul className="list-disc list-inside text-[11px] text-slate-700 dark:text-slate-300 mt-1 space-y-0.5">
+                    <ul className="list-disc list-inside text-[11px] text-slate-700 dark:text-slate-900 mt-1 space-y-0.5">
                       {exp.highlights.map((h, idx) => (
                         <li key={idx} className="leading-snug">{h}</li>
                       ))}
@@ -94,7 +94,7 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({ resume, classNam
                     <span className="font-bold text-xs text-slate-900 dark:text-slate-600">{edu.degree} in {edu.fieldOfStudy}</span>
                     <span className="text-[11px] font-semibold text-slate-500">{(edu.startDate || edu.endDate || edu.current) && <>{edu.startDate} – {edu.current ? 'Present' : edu.endDate}</>}</span>
                   </div>
-                  <div className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-900 font-medium">
                     {edu.school} {edu.gpa ? `• GPA: ${edu.gpa}` : ''}
                   </div>
                   {edu.coursework && (
