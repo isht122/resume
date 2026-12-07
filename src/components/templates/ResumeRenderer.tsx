@@ -249,8 +249,8 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({ resume, classNam
 
   const fallbackOrder = ['careerObjective', 'professionalSummary', 'experience', 'education', 'skills', 'projects', 'certifications', 'languages', 'publications', 'patents', 'declaration'];
   const ownOrder = style.sectionOrder || fallbackOrder;
-  const defaultSectionOrder = [...ownOrder, ...fallbackOrder.filter((k) => !ownOrder.includes(k))];
-
+  const mergedOrder = [...ownOrder, ...fallbackOrder.filter((k) => !ownOrder.includes(k))];
+  const defaultSectionOrder = mergedOrder.includes('professionalSummary') ? mergedOrder.filter((k) => k !== 'careerObjective') : mergedOrder;
   // Template rendering variants
   return (
     <div
