@@ -14,7 +14,7 @@ export async function exportResumeToPdf(elementId: string, filename: string = 'R
 
   // 1. Create temporary offscreen container
   const cloneContainer = document.createElement('div');
-  cloneContainer.style.position = 'fixed';
+  cloneContainer.style.position = 'absolute';
   cloneContainer.style.left = '-9999px';
   cloneContainer.style.top = '0';
   cloneContainer.style.width = '794px'; // 210mm A4 width at 96DPI
@@ -53,6 +53,9 @@ export async function exportResumeToPdf(elementId: string, filename: string = 'R
 
     const canvas = await html2canvas(clonedElement, {
       scale: 2,
+      windowWidth: 794,
+      windowHeight: clonedElement.scrollHeight + 100,
+      height: clonedElement.scrollHeight,
       useCORS: false,
       allowTaint: false,
       logging: false,
@@ -89,7 +92,7 @@ export async function exportResumeToPdf(elementId: string, filename: string = 'R
 
   // 3. Timeout race: if canvas generation takes more than 2.5s, fallback to native window.print()
   const timeoutPromise = new Promise<never>((_, reject) =>
-    setTimeout(() => reject(new Error('PDF generation timeout')), 2500)
+    setTimeout(() => reject(new Error('PDF generation timeout')), 15000)
   );
 
   try {
@@ -130,6 +133,9 @@ export async function exportResumeToPng(elementId: string, filename: string = 'R
     await new Promise(r => setTimeout(r, 100));
     const canvas = await html2canvas(clonedElement, {
       scale: 2,
+      windowWidth: 794,
+      windowHeight: clonedElement.scrollHeight + 100,
+      height: clonedElement.scrollHeight,
       useCORS: false,
       allowTaint: false,
       logging: false,

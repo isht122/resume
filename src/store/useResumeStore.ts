@@ -15,7 +15,7 @@ interface ResumeStoreState {
   autoSaveStatus: 'saved' | 'saving' | 'offline';
   history: Resume[]; // History undo buffer
   historyIndex: number;
-  
+
   // Actions
   setActiveResumeId: (id: string | null) => void;
   setActiveStep: (step: number) => void;
@@ -24,7 +24,7 @@ interface ResumeStoreState {
   setSearchQuery: (query: string) => void;
   setSelectedModeFilter: (filter: 'all' | ResumeMode) => void;
   setSelectedSort: (sort: 'updatedAt' | 'name' | 'atsScore' | 'completionScore') => void;
-  
+
   // Resume CRUD
   createNewResume: (name: string, mode: ResumeMode, templateId?: string) => Resume;
   updateActiveResume: (updater: (draft: Resume) => void) => void;
@@ -32,20 +32,46 @@ interface ResumeStoreState {
   deleteResume: (id: string) => void;
   toggleFavorite: (id: string) => void;
   toggleArchive: (id: string) => void;
-  
+
   // Customizations
   updateResumeStyle: (styleUpdater: (styleDraft: ResumeStyle) => void) => void;
   reorderSections: (newOrder: string[]) => void;
-  
+
   // Helpers
   calculateScores: (resume: Resume) => { completionScore: number; atsScore: number };
   getActiveResume: () => Resume | null;
 }
 
+const makeBlank = (s: Resume): Resume => ({
+  ...s,
+  targetRole: '',
+  completionScore: 0,
+  atsScore: 0,
+  personalInfo: Object.fromEntries(
+    Object.keys(s.personalInfo).map((k) => [k, ''])
+  ) as unknown as Resume['personalInfo'],
+  education: [],
+  experience: [],
+  skills: [],
+  projects: [],
+  certifications: [],
+  languages: [],
+  interests: [],
+  publications: [],
+  awards: [],
+  volunteer: [],
+  references: [],
+  researchPapers: [],
+  patents: [],
+  leadership: [],
+  customSections: [],
+  declaration: undefined,
+});
+
 export const useResumeStore = create<ResumeStoreState>()(
   persist(
     (set, get) => ({
-      resumes: [SAMPLE_BASIC_RESUME, SAMPLE_MEDIUM_RESUME, SAMPLE_ADVANCED_RESUME],
+      resumes: [makeBlank(SAMPLE_BASIC_RESUME), makeBlank(SAMPLE_MEDIUM_RESUME), makeBlank(SAMPLE_ADVANCED_RESUME)],
       activeResumeId: SAMPLE_MEDIUM_RESUME.id,
       activeStep: 0,
       previewZoom: 100,
@@ -71,14 +97,36 @@ export const useResumeStore = create<ResumeStoreState>()(
       },
 
       createNewResume: (name, mode, templateId = 'modern') => {
-        const baseSample = 
-          mode === 'basic' ? SAMPLE_BASIC_RESUME : 
-          mode === 'medium' ? SAMPLE_MEDIUM_RESUME : 
-          SAMPLE_ADVANCED_RESUME;
+        const baseSample =
+          mode === 'basic' ? SAMPLE_BASIC_RESUME :
+            mode === 'medium' ? SAMPLE_MEDIUM_RESUME :
+              SAMPLE_ADVANCED_RESUME;
 
         const newId = 'resume-' + Date.now();
         const newResume: Resume = {
           ...JSON.parse(JSON.stringify(baseSample)),
+          targetRole: '',
+          completionScore: 0,
+          atsScore: 0,
+          personalInfo: Object.fromEntries(
+            Object.keys(baseSample.personalInfo).map((k) => [k, ''])
+          ) as unknown as Resume['personalInfo'],
+          education: [],
+          experience: [],
+          skills: [],
+          projects: [],
+          certifications: [],
+          languages: [],
+          interests: [],
+          publications: [],
+          awards: [],
+          volunteer: [],
+          references: [],
+          researchPapers: [],
+          patents: [],
+          leadership: [],
+          customSections: [],
+          declaration: undefined,
           id: newId,
           name: name || `My ${mode.toUpperCase()} Resume`,
           mode,
@@ -106,7 +154,7 @@ export const useResumeStore = create<ResumeStoreState>()(
 
       updateActiveResume: (updater) => {
         set({ autoSaveStatus: 'saving' });
-        
+
         set((state) => {
           const activeId = state.activeResumeId;
           if (!activeId) return state;

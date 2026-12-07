@@ -83,15 +83,15 @@ export const EditorWizard: React.FC = () => {
     updateActiveResume((draft) => {
       draft.experience.push({
         id: 'exp-' + Date.now(),
-        company: 'New Company Inc.',
-        position: 'Software Engineer',
-        location: 'City, Country',
+        company: '',
+        position: '',
+        location: '',
         type: 'Full-time',
-        startDate: '2023-01',
-        endDate: 'Present',
+        startDate: '',
+        endDate: '',
         current: true,
         summary: '',
-        highlights: ['Spearheaded key development initiatives resulting in 30% performance gain.'],
+        highlights: [],
       });
     });
   };
@@ -100,14 +100,14 @@ export const EditorWizard: React.FC = () => {
     updateActiveResume((draft) => {
       draft.education.push({
         id: 'edu-' + Date.now(),
-        school: 'State University',
-        degree: 'Bachelor of Science',
-        fieldOfStudy: 'Computer Science',
-        location: 'City, State',
-        startDate: '2020-08',
-        endDate: '2024-05',
+        school: '',
+        degree: '',
+        fieldOfStudy: '',
+        location: '',
+        startDate: '',
+        endDate: '',
         current: false,
-        gpa: '3.8',
+        gpa: '',
       });
     });
   };
@@ -116,10 +116,10 @@ export const EditorWizard: React.FC = () => {
     updateActiveResume((draft) => {
       draft.projects.push({
         id: 'proj-' + Date.now(),
-        title: 'New Innovation Project',
-        subtitle: 'Lead Developer',
-        liveUrl: 'project-demo.com',
-        highlights: ['Designed and deployed cloud microservices architecture.'],
+        title: '',
+        subtitle: '',
+        liveUrl: '',
+        highlights: [],
       });
     });
   };
@@ -128,10 +128,10 @@ export const EditorWizard: React.FC = () => {
     updateActiveResume((draft) => {
       draft.certifications.push({
         id: 'cert-' + Date.now(),
-        name: 'AWS Certified Cloud Practitioner',
-        issuer: 'Amazon Web Services',
-        issueDate: '2024-01',
-        credentialId: 'AWS-9021',
+        name: '',
+        issuer: '',
+        issueDate: '',
+        credentialId: '',
       });
     });
   };
@@ -140,11 +140,11 @@ export const EditorWizard: React.FC = () => {
     <div className="min-h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
       {/* Wizard Header Bar & Step Tabs */}
-      <div className="glass-panel p-4 rounded-3xl space-y-4">
+      <div className="print:hidden glass-panel p-4 rounded-3xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="text-xl font-heading font-extrabold text-slate-900 dark:text-slate-100">
+              <h2 className="text-xl font-heading font-extrabold text-slate-900 dark:text-slate-900">
                 {resume.name}
               </h2>
               <span className="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
@@ -184,7 +184,7 @@ export const EditorWizard: React.FC = () => {
         </div>
 
         {/* Horizontal Step Tabs */}
-        <div className="flex items-center space-x-1 overflow-x-auto pb-1 scrollbar-none">
+        <div className="print:hidden flex items-center space-x-1 overflow-x-auto pb-1 scrollbar-none">
           {steps.map((step) => {
             const isActive = activeStep === step.id;
             return (
@@ -208,12 +208,12 @@ export const EditorWizard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         {/* Form Wizard Section (7 cols) */}
-        <div className="lg:col-span-6 glass-panel p-6 rounded-3xl space-y-6">
+        <div className="print:hidden lg:col-span-6 glass-panel p-6 rounded-3xl space-y-6">
 
           {/* STEP 0: PERSONAL INFO */}
           {activeStep === 0 && (
             <div className="space-y-4 animate-fadeIn">
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Personal Information</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-900">Personal Information</h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -317,10 +317,10 @@ export const EditorWizard: React.FC = () => {
           {activeStep === 1 && (
             <div className="space-y-4 animate-fadeIn">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Education History</h3>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-900">Education History</h3>
                 <button
                   onClick={handleAddEducation}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300 font-bold text-xs"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Education</span>
@@ -377,10 +377,10 @@ export const EditorWizard: React.FC = () => {
           {activeStep === 2 && (
             <div className="space-y-4 animate-fadeIn">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Work Experience</h3>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-900">Work Experience</h3>
                 <button
                   onClick={handleAddExperience}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300 font-bold text-xs"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Experience</span>
@@ -454,7 +454,7 @@ export const EditorWizard: React.FC = () => {
           {/* STEP 3: SKILLS LIBRARY */}
           {activeStep === 3 && (
             <div className="space-y-4 animate-fadeIn">
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Categorized Skills Library</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-900">Categorized Skills Library</h3>
 
               {/* Category selector */}
               <div className="flex items-center space-x-1 overflow-x-auto pb-1">
@@ -463,7 +463,7 @@ export const EditorWizard: React.FC = () => {
                     key={cat.category}
                     onClick={() => setSelectedCategory(cat.category)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex-shrink-0 ${selectedCategory === cat.category
-                      ? 'bg-brand-600 text-white'
+                      ? 'bg-slate-900 text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                       }`}
                   >
@@ -490,12 +490,12 @@ export const EditorWizard: React.FC = () => {
 
               {/* Added skills */}
               <div>
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Added Resume Skills ({resume.skills.length})</span>
+                <span className="text-xs font-bold text-slate-900">Added Resume Skills ({resume.skills.length})</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {resume.skills.map((sk) => (
                     <span
                       key={sk.id}
-                      className="px-3 py-1 rounded-xl text-xs font-bold bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center space-x-1.5"
+                      className="px-3 py-1 rounded-xl text-xs font-bold bg-brand-100 dark:bg-brand-950 text-slate-900 flex items-center space-x-1.5"
                     >
                       <span>{sk.name}</span>
                       <button onClick={() => handleRemoveSkill(sk.id)} className="text-brand-500 hover:text-brand-700">×</button>
@@ -511,10 +511,10 @@ export const EditorWizard: React.FC = () => {
           {activeStep === 4 && (
             <div className="space-y-4 animate-fadeIn">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Projects & Portfolio</h3>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-900">Projects & Portfolio</h3>
                 <button
                   onClick={handleAddProject}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300 font-bold text-xs"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Project</span>
@@ -548,10 +548,10 @@ export const EditorWizard: React.FC = () => {
           {activeStep === 5 && (
             <div className="space-y-4 animate-fadeIn">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Certifications & Extra Sections</h3>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-900">Certifications & Extra Sections</h3>
                 <button
                   onClick={handleAddCertification}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 text-brand-300 font-bold text-xs"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Certification</span>
@@ -578,7 +578,7 @@ export const EditorWizard: React.FC = () => {
 
               {/* Template grid */}
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-3">15+ Pre-Built Templates</h3>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-900 mb-3">15+ Pre-Built Templates</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {TEMPLATES_DATA.map((tmpl) => {
                     const isSelected = resume.style.templateId === tmpl.id;
@@ -589,7 +589,7 @@ export const EditorWizard: React.FC = () => {
                         className={`p-3 rounded-2xl text-left border transition-all ${isSelected ? 'border-brand-600 ring-2 ring-brand-500/20 bg-brand-50/40 dark:bg-brand-950/40' : 'border-slate-200 dark:border-slate-800'
                           }`}
                       >
-                        <div className="text-xs font-bold text-slate-900 dark:text-slate-100">{tmpl.name}</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-slate-900">{tmpl.name}</div>
                         <div className="text-[10px] text-emerald-600 font-bold mt-1">{tmpl.atsScore}% ATS Score</div>
                       </button>
                     );
@@ -615,13 +615,13 @@ export const EditorWizard: React.FC = () => {
 
               {/* Typography options */}
               <div>
-                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Typography & Font</h4>
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-900 mb-2">Typography & Font</h4>
                 <div className="grid grid-cols-2 gap-2">
                   {FONT_OPTIONS.map((f) => (
                     <button
                       key={f.id}
                       onClick={() => updateResumeStyle((s) => { s.fontId = f.id; })}
-                      className={`p-2.5 rounded-xl text-xs font-semibold text-left border ${resume.style.fontId === f.id ? 'border-brand-600 text-brand-600' : 'border-slate-200 dark:border-slate-800'
+                      className={`p-2.5 rounded-xl text-xs font-semibold text-left border ${resume.style.fontId === f.id ? 'border-indigo-600 text-indigo-600' : 'border-slate-600 text-slate-900'
                         }`}
                     >
                       {f.name}
@@ -638,7 +638,7 @@ export const EditorWizard: React.FC = () => {
             <button
               onClick={() => setActiveStep(Math.max(0, activeStep - 1))}
               disabled={activeStep === 0}
-              className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 disabled:opacity-40 flex items-center space-x-1"
+              className="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 disabled:opacity-40 flex items-center space-x-1"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Previous</span>
@@ -647,7 +647,7 @@ export const EditorWizard: React.FC = () => {
             <button
               onClick={() => setActiveStep(Math.min(steps.length - 1, activeStep + 1))}
               disabled={activeStep === steps.length - 1}
-              className="px-5 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md flex items-center space-x-1"
+              className="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-md flex items-center space-x-1"
             >
               <span>Next Step</span>
               <ChevronRight className="w-4 h-4" />
@@ -657,8 +657,8 @@ export const EditorWizard: React.FC = () => {
         </div>
 
         {/* Live Resume Preview (6 cols on Desktop) */}
-        <div className="hidden lg:block lg:col-span-6 sticky top-24">
-          <div className="flex items-center justify-between mb-3 px-2">
+        <div className="hidden lg:block print:block lg:col-span-6 sticky top-24">
+          <div className="print:hidden flex items-center justify-between mb-3 px-2">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Live Real-time Preview</span>
             <div className="flex items-center space-x-3">
               <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">

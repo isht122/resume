@@ -11,6 +11,7 @@ export const ExportModal: React.FC = () => {
 
   const resume = getActiveResume();
   const [downloading, setDownloading] = useState(false);
+  const [downloadingPng, setDownloadingPng] = useState(false);
   const [copied, setCopied] = useState(false);
 
   if (!isExportModalOpen || !resume) return null;
@@ -30,13 +31,13 @@ export const ExportModal: React.FC = () => {
   };
 
   const handleExportPng = async () => {
-    setDownloading(true);
+    setDownloadingPng(true);
     try {
       await exportResumeToPng('export-modal-resume-container', `${resume.name.replace(/\s+/g, '_')}_Resume.png`);
     } catch (e) {
       console.error(e);
     } finally {
-      setDownloading(false);
+      setDownloadingPng(false);
       setIsExportModalOpen(false);
     }
   };
@@ -95,7 +96,7 @@ export const ExportModal: React.FC = () => {
           <button
             onClick={handleExportPdf}
             disabled={downloading}
-            className="w-full p-4 rounded-2xl border border-brand-200 dark:border-brand-900/60 bg-brand-50/50 dark:bg-brand-950/40 hover:bg-brand-100/60 dark:hover:bg-brand-900/60 text-left transition-all flex items-center justify-between group disabled:opacity-50"
+            className="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-900/60 bg-slate-50/50 dark:bg-slate-950/40 hover:bg-slate-100/60 dark:hover:bg-slate-900/60 text-left transition-all flex items-center justify-between group disabled:opacity-50"
           >
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/30">
