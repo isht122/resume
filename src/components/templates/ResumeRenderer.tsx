@@ -49,9 +49,9 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({ resume, classNam
             <div className="space-y-3.5">
               {experience.map((exp) => (
                 <div key={exp.id}>
-                  <div className="flex justify-between items-baseline">
+                  <div className="flex justify-between items-baseline gap-4">
                     <span className="font-bold text-xs text-slate-900 dark:text-slate-900">{exp.position}</span>
-                    <span className="text-[11px] font-semibold text-slate-500">{exp.startDate} – {exp.current ? 'Present' : exp.endDate}</span>
+                    <span className="text-[11px] font-semibold text-slate-700 shrink-0 whitespace-nowrap">{[exp.startDate, exp.endDate].filter(Boolean).join(' – ')}</span>
                   </div>
                   <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-900 italic">
                     <span>{exp.company}</span>
@@ -136,9 +136,9 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({ resume, classNam
             <div className="space-y-3">
               {projects.map((p) => (
                 <div key={p.id}>
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-xs text-slate-900 dark:text-slate-600">{p.title}</span>
-                    {p.liveUrl && <span className="text-[10px] text-brand-600 font-semibold">{p.liveUrl}</span>}
+                  <div>
+                    <div className="font-bold text-xs text-slate-900">{p.title}</div>
+                    {p.liveUrl && <div className="text-[10px] text-slate-700 font-semibold break-all">{p.liveUrl}</div>}
                   </div>
                   {p.subtitle && <div className="text-[10px] text-slate-500 italic">{p.subtitle}</div>}
                   {p.highlights && (
